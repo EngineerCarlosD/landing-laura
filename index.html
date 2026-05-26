@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laura Marcela Vecino Acevedo · Abogada</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====================================================
+       VARIABLES CSS
+    ==================================================== */
+    :root {
+      --negro:       #0a0a0a;
+      --negro-suave: #111111;
+      --negro-card:  #161616;
+      --dorado:      #c9a84c;
+      --dorado-claro:#e2c97e;
+      --dorado-dim:  #8a6d2f;
+      --blanco:      #f5f0e8;
+      --gris:        #888880;
+      --font-titulo: 'Cormorant Garamond', serif;
+      --font-cuerpo: 'Jost', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ====================================================
+       CURSOR PERSONALIZADO
+       Reemplaza el cursor del sistema por uno dorado
+       .cursor-dot     = punto pequeño (centro exacto)
+       .cursor-circle  = círculo exterior que "sigue" con retraso
+    ==================================================== */
+    body {
+      background-color: var(--negro);
+      color: var(--blanco);
+      font-family: var(--font-cuerpo);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none; /* Oculta el cursor nativo */
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: var(--dorado);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .cursor-circle {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      /* El círculo tiene un retraso: crea sensación de "inercia" */
+      transition: left 0.12s ease, top 0.12s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Cuando el cursor está sobre algo clickeable, el círculo crece */
+    .cursor-circle.hover {
+      width: 56px; height: 56px;
+      border-color: var(--dorado);
+    }
+
+    /* ====================================================
+       BARRA DE PROGRESO DE LECTURA
+       Línea dorada que crece en la parte superior
+       mientras el usuario hace scroll
+    ==================================================== */
+    #barra-progreso {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%; /* JavaScript la actualiza */
+      background: linear-gradient(to right, var(--dorado-dim), var(--dorado), var(--dorado-claro));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ====================================================
+       NAVEGACIÓN
+    ==================================================== */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      /* Transición para cuando se hace scroll */
+      transition: padding 0.3s ease, background 0.3s ease;
+    }
+
+    /* La nav se achica al hacer scroll — clase agregada por JS */
+    nav.scrolled {
+      padding: 1rem 4rem;
+      background: rgba(10,10,10,0.97);
+    }
+
+    .nav-logo {
+      font-family: var(--font-titulo);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--dorado);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      color: var(--gris);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      cursor: none;
+      position: relative;
+    }
+
+    /* Línea subrayado animada en los links del menú */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--dorado);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--dorado); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ====================================================
+       HERO CON PARALLAX
+       El truco del parallax es mover la foto a velocidad
+       diferente al scroll usando JavaScript + transform
+    ==================================================== */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4rem;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      right: -2rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-titulo);
+      font-size: 30vw;
+      color: rgba(201,168,76,0.03);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* El contenido del hero se desvanece al hacer scroll */
+    .hero-contenido {
+      z-index: 2;
+      padding-right: 4rem;
+      /* transition permite animar la opacidad suavemente */
+      transition: opacity 0.1s linear, transform 0.1s linear;
+    }
+
+    .hero-etiqueta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-etiqueta::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--dorado);
+    }
+
+    .hero-etiqueta span {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dorado);
+    }
+
+    .hero-titulo {
+      font-family: var(--font-titulo);
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-titulo em { font-style: italic; color: var(--dorado-claro); }
+
+    .hero-descripcion {
+      font-size: 1rem;
+      color: var(--gris);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .btn-principal {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      text-decoration: none;
+      font-family: var(--font-cuerpo);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .btn-principal::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--dorado);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-principal:hover { color: var(--negro); }
+    .btn-principal:hover::before { left: 0; }
+
+    /* ====================================================
+       CONTENEDOR DEL PARALLAX
+       overflow: hidden recorta la foto para que no se salga
+       cuando se mueve hacia arriba/abajo
+    ==================================================== */
+    .hero-foto-wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      overflow: hidden; /* IMPORTANTE para el parallax */
+    }
+
+    .hero-foto-frame {
+      position: relative;
+      width: 420px;
+      height: 560px;
+      overflow: hidden; /* También aquí */
+    }
+
+    .hero-foto-frame::before {
+      content: '';
+      position: absolute;
+      top: 20px; right: -20px;
+      width: 100%; height: 100%;
+      border: 1px solid rgba(201,168,76,0.3);
+      z-index: 2; /* Por encima de la foto */
+      pointer-events: none;
+    }
+
+    .hero-foto {
+      width: 100%;
+      /* Más altura para que tenga recorrido al hacer parallax */
+      height: 120%;
+      object-fit: cover;
+      object-position: center top;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 1;
+      filter: grayscale(20%) contrast(1.05);
+      /* JS mueve esta imagen con transform: translateY() */
+      will-change: transform; /* Optimización de rendimiento */
+    }
+
+    /* ====================================================
+       SEPARADOR
+    ==================================================== */
+    .separador {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 4rem;
+    }
+
+    .separador-linea {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+    }
+
+    .separador-icono { color: var(--dorado-dim); font-size: 1rem; }
+
+    /* ====================================================
+       SOBRE MÍ
+    ==================================================== */
+    #sobre-mi {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .seccion-lateral {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .seccion-numero {
+      font-family: var(--font-titulo);
+      font-size: 5rem;
+      color: rgba(201,168,76,0.1);
+      line-height: 1;
+      font-weight: 300;
+    }
+
+    .seccion-etiqueta {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dorado);
+    }
+
+    .seccion-titulo {
+      font-family: var(--font-titulo);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+
+    .seccion-titulo em { font-style: italic; color: var(--dorado-claro); }
+
+    .texto-cuerpo {
+      color: var(--gris);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ====================================================
+       ESTADÍSTICAS CON CONTADOR ANIMADO
+       Los números "cuentan" desde 0 hasta el valor final
+    ==================================================== */
+    .stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .stat-numero {
+      font-family: var(--font-titulo);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--dorado);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--gris);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ====================================================
+       ÁREAS DE PRÁCTICA
+    ==================================================== */
+    #areas {
+      padding: 8rem 4rem;
+      background: var(--negro-suave);
+    }
+
+    .areas-header { text-align: center; margin-bottom: 5rem; }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .area-card {
+      background: var(--negro-card);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease, transform 0.3s ease;
+      cursor: none;
+    }
+
+    /* Brillo que sigue el mouse — lo mueve JS */
+    .area-card .card-glow {
+      position: absolute;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .area-card:hover .card-glow { opacity: 1; }
+
+    .area-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--dorado);
+      transition: width 0.4s ease;
+    }
+
+    .area-card:hover::after { width: 100%; }
+    .area-card:hover { background: #1a1a1a; transform: translateY(-4px); }
+
+    .area-icono { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
+
+    .area-titulo {
+      font-family: var(--font-titulo);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--blanco);
+      margin-bottom: 1rem;
+    }
+
+    .area-desc { font-size: 0.9rem; color: var(--gris); line-height: 1.8; }
+
+    /* ====================================================
+       POR QUÉ ELEGIRME
+    ==================================================== */
+    #diferenciadores {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .dif-lista { list-style: none; display: flex; flex-direction: column; gap: 2rem; }
+
+    .dif-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .dif-num {
+      font-family: var(--font-titulo);
+      font-size: 2.5rem;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      min-width: 48px;
+      font-weight: 300;
+    }
+
+    .dif-texto h4 {
+      font-family: var(--font-titulo);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--blanco);
+      margin-bottom: 0.5rem;
+    }
+
+    .dif-texto p { font-size: 0.9rem; color: var(--gris); line-height: 1.7; }
+
+    .cita-bloque {
+      padding: 3rem;
+      border-left: 2px solid var(--dorado);
+      background: var(--negro-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Elemento decorativo animado en la cita */
+    .cita-bloque::before {
+      content: '"';
+      position: absolute;
+      top: -1rem; left: 1.5rem;
+      font-family: var(--font-titulo);
+      font-size: 10rem;
+      color: rgba(201,168,76,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .cita-texto {
+      font-family: var(--font-titulo);
+      font-size: 1.8rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--blanco);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cita-autor {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dorado);
+    }
+
+    /* ====================================================
+       CONTACTO
+    ==================================================== */
+    #contacto {
+      padding: 8rem 4rem;
+      background: var(--negro-suave);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contacto-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .contacto-item { display: flex; align-items: center; gap: 1.5rem; }
+
+    .contacto-icono-wrap {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .contacto-item:hover .contacto-icono-wrap {
+      border-color: var(--dorado);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .contacto-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 0.2rem;
+    }
+
+    .contacto-valor { font-size: 0.95rem; color: var(--blanco); }
+
+    .form-grupo { margin-bottom: 1.5rem; }
+
+    .form-grupo label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-grupo input,
+    .form-grupo textarea {
+      width: 100%;
+      background: var(--negro-card);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--blanco);
+      padding: 1rem 1.2rem;
+      font-family: var(--font-cuerpo);
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+      cursor: none;
+    }
+
+    .form-grupo input:focus,
+    .form-grupo textarea:focus { border-color: var(--dorado); }
+
+    .form-grupo input::placeholder,
+    .form-grupo textarea::placeholder { color: rgba(136,136,128,0.5); }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 1rem;
+      background: var(--dorado);
+      color: var(--negro);
+      border: none;
+      font-family: var(--font-cuerpo);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+      font-weight: 500;
+    }
+
+    .btn-enviar:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+    #mensaje-exito {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--dorado);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* ====================================================
+       FOOTER
+    ==================================================== */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-texto { font-size: 0.8rem; color: var(--gris); }
+
+    .footer-logo {
+      font-family: var(--font-titulo);
+      font-size: 1.1rem;
+      color: var(--dorado);
+      font-style: italic;
+    }
+
+    /* ====================================================
+       ANIMACIONES DE ENTRADA (fade-in al scroll)
+    ==================================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Retrasos escalonados para elementos consecutivos */
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+
+    /* ====================================================
+       RESPONSIVE
+    ==================================================== */
+    @media (max-width: 900px) {
+      body { cursor: auto; } /* En móvil no hay cursor custom */
+      .cursor-dot, .cursor-circle { display: none; }
+
+      nav { padding: 1.2rem 2rem; }
+      nav.scrolled { padding: 0.8rem 2rem; }
+      .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 2rem 4rem;
+        text-align: center;
+      }
+
+      .hero-etiqueta { justify-content: center; }
+      .hero-descripcion { margin: 0 auto 2rem; }
+      .hero-foto-wrapper { display: none; }
+
+      #sobre-mi, #diferenciadores, #contacto {
+        grid-template-columns: 1fr;
+        padding: 5rem 2rem;
+        gap: 3rem;
+      }
+
+      #areas { padding: 5rem 2rem; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .separador { padding: 0 2rem; }
+      .stats { flex-wrap: wrap; gap: 2rem; }
+      footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+    CURSOR PERSONALIZADO
+    Dos divs que JavaScript mueve con el mouse
+  ============================================= -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-circle" id="cursorCircle"></div>
+
+  <!-- ============================================
+    BARRA DE PROGRESO DE LECTURA
+  ============================================= -->
+  <div id="barra-progreso"></div>
+
+  <!-- ============================================
+    NAVEGACIÓN
+  ============================================= -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Laura Vecino · Abogada</a>
+    <ul class="nav-links">
+      <li><a href="#sobre-mi">Perfil</a></li>
+      <li><a href="#areas">Áreas</a></li>
+      <li><a href="#diferenciadores">Por qué yo</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================
+    HERO
+  ============================================= -->
+  <section id="hero">
+    <div class="hero-bg-text">§</div>
+
+    <div class="hero-contenido fade-in" id="heroContenido">
+      <div class="hero-etiqueta">
+        <span>Abogada · Bucaramanga</span>
+      </div>
+      <h1 class="hero-titulo">
+        Laura Marcela<br>
+        <em>Vecino Acevedo</em>
+      </h1>
+      <p class="hero-descripcion">
+        Especialista en Derecho Laboral, Seguridad Social y Derecho Procesal Laboral.
+        Defensa firme de sus derechos con rigor jurídico y atención personalizada.
+      </p>
+      <a href="#contacto" class="btn-principal">Solicitar consulta</a>
+    </div>
+
+    <!-- FOTO CON PARALLAX -->
+    <!-- id="heroFotoWrapper" es lo que JavaScript usa para el efecto -->
+    <div class="hero-foto-wrapper fade-in" id="heroFotoWrapper">
+      <div class="hero-foto-frame">
+        <!-- La imagen se mueve con transform: translateY() via JS -->
+        <img
+          src="foto-laura.jpg"
+          alt="Laura Marcela Vecino Acevedo, Abogada"
+          class="hero-foto"
+          id="heroFoto"
+          onerror="this.parentElement.style.background='#161616';"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="separador">
+    <div class="separador-linea"></div>
+    <span class="separador-icono">⚖</span>
+    <div class="separador-linea"></div>
+  </div>
+
+  <!-- ============================================
+    SOBRE MÍ
+  ============================================= -->
+  <section id="sobre-mi">
+    <div class="seccion-lateral fade-in">
+      <span class="seccion-numero">01</span>
+      <span class="seccion-etiqueta">Perfil profesional</span>
+    </div>
+
+    <div class="fade-in">
+      <h2 class="seccion-titulo">
+        Comprometida con<br>
+        <em>la justicia laboral</em>
+      </h2>
+      <p class="texto-cuerpo">
+        Soy Laura Marcela Vecino Acevedo, abogada egresada con sólida formación en
+        Derecho Laboral y Seguridad Social. Mi práctica está enfocada en brindar
+        soluciones jurídicas efectivas a trabajadores y empresas en la región de Santander.
+      </p>
+      <p class="texto-cuerpo">
+        Me caracterizo por un manejo riguroso de cada caso, comunicación clara
+        con mis clientes y una permanente actualización en las normas y jurisprudencia
+        laboral colombiana. Cada proceso recibe la misma dedicación: la que usted merece.
+      </p>
+
+      <div class="stats">
+        <!-- data-target = el número al que debe llegar el contador -->
+        <div>
+          <div class="stat-numero" data-target="100" data-sufijo="%">0%</div>
+          <div class="stat-label">Dedicación</div>
+        </div>
+        <div>
+          <div class="stat-numero" data-target="3" data-sufijo="">0</div>
+          <div class="stat-label">Áreas de especialidad</div>
+        </div>
+        <div>
+          <!-- Este no tiene número, no usamos contador -->
+          <div class="stat-numero">BGA</div>
+          <div class="stat-label">Bucaramanga, Colombia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="separador">
+    <div class="separador-linea"></div>
+    <span class="separador-icono">⚖</span>
+    <div class="separador-linea"></div>
+  </div>
+
+  <!-- ============================================
+    ÁREAS DE PRÁCTICA
+  ============================================= -->
+  <section id="areas">
+    <div class="areas-header fade-in">
+      <span class="seccion-etiqueta">Especialidades</span>
+      <h2 class="seccion-titulo" style="margin-top:1rem;">
+        Áreas de <em>práctica</em>
+      </h2>
+    </div>
+
+    <div class="areas-grid">
+      <!-- El div .card-glow sigue el mouse dentro de cada tarjeta -->
+      <div class="area-card fade-in">
+        <div class="card-glow"></div>
+        <span class="area-icono">⚖️</span>
+        <h3 class="area-titulo">Derecho Laboral</h3>
+        <p class="area-desc">
+          Asesoría y representación en contratos de trabajo, despidos injustificados,
+          liquidaciones, acoso laboral y litigios ante el juez del trabajo.
+          Defensa integral de los derechos del trabajador y del empleador.
+        </p>
+      </div>
+
+      <div class="area-card fade-in">
+        <div class="card-glow"></div>
+        <span class="area-icono">🛡️</span>
+        <h3 class="area-titulo">Seguridad Social</h3>
+        <p class="area-desc">
+          Gestión de pensiones de vejez, invalidez y sobrevivientes. Recobros
+          ante EPS y AFP. Reconocimiento de prestaciones económicas, incapacidades
+          y licencias. Defensa ante el sistema de seguridad social integral.
+        </p>
+      </div>
+
+      <div class="area-card fade-in">
+        <div class="card-glow"></div>
+        <span class="area-icono">📋</span>
+        <h3 class="area-titulo">Procesal Laboral</h3>
+        <p class="area-desc">
+          Representación en todas las etapas del proceso judicial laboral:
+          demanda, audiencias, recursos y ejecución de sentencias. Estrategia
+          procesal sólida orientada a resultados favorables.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="separador">
+    <div class="separador-linea"></div>
+    <span class="separador-icono">⚖</span>
+    <div class="separador-linea"></div>
+  </div>
+
+  <!-- ============================================
+    POR QUÉ ELEGIRME
+  ============================================= -->
+  <section id="diferenciadores">
+    <div class="fade-in">
+      <span class="seccion-etiqueta">Diferencial</span>
+      <h2 class="seccion-titulo" style="margin-top:1rem; margin-bottom:3rem;">
+        ¿Por qué<br><em>trabajar conmigo?</em>
+      </h2>
+
+      <ul class="dif-lista">
+        <li class="dif-item">
+          <span class="dif-num">01</span>
+          <div class="dif-texto">
+            <h4>Atención personalizada</h4>
+            <p>Su caso no es un número. Cada cliente recibe mi atención directa, sin intermediarios.</p>
+          </div>
+        </li>
+        <li class="dif-item">
+          <span class="dif-num">02</span>
+          <div class="dif-texto">
+            <h4>Comunicación clara</h4>
+            <p>Le explico el proceso en términos simples. Usted siempre sabrá en qué etapa está su caso.</p>
+          </div>
+        </li>
+        <li class="dif-item">
+          <span class="dif-num">03</span>
+          <div class="dif-texto">
+            <h4>Rigor jurídico</h4>
+            <p>Formación sólida y actualización constante en jurisprudencia laboral colombiana.</p>
+          </div>
+        </li>
+        <li class="dif-item">
+          <span class="dif-num">04</span>
+          <div class="dif-texto">
+            <h4>Compromiso con el resultado</h4>
+            <p>Defiendo sus intereses con la misma firmeza que esperaría para usted mismo.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="cita-bloque fade-in">
+      <p class="cita-texto">
+        "La justicia no se busca, se construye — con argumentos, con dedicación
+        y con la determinación de quien sabe que tiene la razón."
+      </p>
+      <span class="cita-autor">Laura Marcela Vecino Acevedo</span>
+    </div>
+  </section>
+
+  <div class="separador">
+    <div class="separador-linea"></div>
+    <span class="separador-icono">⚖</span>
+    <div class="separador-linea"></div>
+  </div>
+
+  <!-- ============================================
+    CONTACTO
+  ============================================= -->
+  <section id="contacto">
+    <div class="fade-in">
+      <span class="seccion-etiqueta">Contácteme</span>
+      <h2 class="seccion-titulo" style="margin-top:1rem; margin-bottom:2.5rem;">
+        ¿Tiene una<br><em>situación laboral?</em>
+      </h2>
+      <p class="texto-cuerpo" style="margin-bottom: 3rem;">
+        Cuénteme su caso. La primera consulta es el primer paso para defender sus derechos.
+        Estoy disponible para atenderle en Bucaramanga y de forma virtual.
+      </p>
+      <div class="contacto-info">
+        <div class="contacto-item">
+          <div class="contacto-icono-wrap">✉</div>
+          <div>
+            <div class="contacto-label">Correo electrónico</div>
+            <div class="contacto-valor">lauravecino.98@hotmail.com</div>
+          </div>
+        </div>
+        <div class="contacto-item">
+          <div class="contacto-icono-wrap">📍</div>
+          <div>
+            <div class="contacto-label">Ubicación</div>
+            <div class="contacto-valor">Bucaramanga, Santander — Colombia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <form id="form-contacto" onsubmit="enviarFormulario(event)">
+        <div class="form-grupo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" placeholder="Su nombre" required />
+        </div>
+        <div class="form-grupo">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="su@correo.com" required />
+        </div>
+        <div class="form-grupo">
+          <label for="asunto">Asunto</label>
+          <input type="text" id="asunto" placeholder="Ej: Consulta sobre despido injustificado" />
+        </div>
+        <div class="form-grupo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" rows="5" placeholder="Descríbame brevemente su situación…" required></textarea>
+        </div>
+        <button type="submit" class="btn-enviar">Enviar mensaje</button>
+        <div id="mensaje-exito">✓ Mensaje enviado. Le responderé a la brevedad.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-texto">© 2025 Laura Marcela Vecino Acevedo · Todos los derechos reservados</span>
+    <span class="footer-logo">Laura Vecino · Abogada</span>
+  </footer>
+
+
+  <script>
+    // =======================================================
+    // EFECTO 1: CURSOR PERSONALIZADO
+    // Seguimos la posición del mouse y movemos los dos divs
+    // =======================================================
+
+    const cursorDot    = document.getElementById('cursorDot');
+    const cursorCircle = document.getElementById('cursorCircle');
+
+    // Guardamos la posición actual del círculo exterior
+    // para poder animarlo con "inercia"
+    let circleX = 0, circleY = 0;
+    let mouseX  = 0, mouseY  = 0;
+
+    // Cada vez que el mouse se mueve, actualizamos mouseX/Y
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      // El punto pequeño sigue el mouse AL INSTANTE
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top  = mouseY + 'px';
+    });
+
+    // El círculo exterior se mueve con "lerp" (interpolación lineal)
+    // Eso crea la sensación de inercia / retraso suave
+    function animarCursor() {
+      // lerp: mueve el círculo el 15% de la distancia al mouse cada frame
+      // Fórmula: posición_actual += (posición_destino - posición_actual) * velocidad
+      circleX += (mouseX - circleX) * 0.15;
+      circleY += (mouseY - circleY) * 0.15;
+
+      cursorCircle.style.left = circleX + 'px';
+      cursorCircle.style.top  = circleY + 'px';
+
+      // requestAnimationFrame = ejecuta esta función cada frame (~60 veces/seg)
+      requestAnimationFrame(animarCursor);
+    }
+    animarCursor(); // Arranca el loop
+
+    // Cuando el cursor pasa sobre elementos interactivos → círculo crece
+    document.querySelectorAll('a, button, .area-card, input, textarea').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorCircle.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorCircle.classList.remove('hover'));
+    });
+
+
+    // =======================================================
+    // EFECTO 2: PARALLAX EN LA FOTO DEL HERO
+    // Al hacer scroll, la foto se mueve a la MITAD de velocidad
+    // Eso crea la ilusión de profundidad
+    // =======================================================
+
+    const heroFoto = document.getElementById('heroFoto');
+    const heroContenido = document.getElementById('heroContenido');
+
+    function actualizarParallax() {
+      const scrollY = window.scrollY; // Cuántos píxeles bajó el usuario
+
+      if (heroFoto) {
+        // Mueve la foto hacia ARRIBA a la mitad de velocidad del scroll
+        // 0.4 = velocidad del parallax (entre 0.1 y 0.9)
+        // Más bajo = efecto más pronunciado
+        heroFoto.style.transform = `translateY(${scrollY * 0.4}px)`;
+      }
+
+      // El texto del hero se desvanece al hacer scroll
+      // Cuando scrollY = 0 → opacidad 1 (visible)
+      // Cuando scrollY = 400 → opacidad 0 (invisible)
+      if (heroContenido) {
+        const opacidad = Math.max(0, 1 - scrollY / 400);
+        const subida   = scrollY * 0.2; // También sube un poco
+        heroContenido.style.opacity   = opacidad;
+        heroContenido.style.transform = `translateY(-${subida}px)`;
+      }
+    }
+
+    // Escuchamos el evento scroll y llamamos la función
+    window.addEventListener('scroll', actualizarParallax, { passive: true });
+
+
+    // =======================================================
+    // EFECTO 3: BARRA DE PROGRESO DE LECTURA
+    // Muestra qué % de la página ha leído el usuario
+    // =======================================================
+
+    const barraProgreso = document.getElementById('barra-progreso');
+
+    window.addEventListener('scroll', () => {
+      // scrollTop = cuánto bajó
+      // scrollHeight - clientHeight = total posible de scroll
+      const scrollTop    = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progreso     = (scrollTop / scrollHeight) * 100;
+
+      barraProgreso.style.width = progreso + '%';
+    }, { passive: true });
+
+
+    // =======================================================
+    // EFECTO 4: NAV SE ACHICA AL HACER SCROLL
+    // =======================================================
+
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+
+    // =======================================================
+    // EFECTO 5: CONTADOR ANIMADO EN ESTADÍSTICAS
+    // Los números suben desde 0 hasta su valor real
+    // =======================================================
+
+    function animarContador(elemento) {
+      const destino = parseInt(elemento.dataset.target); // El valor final
+      const sufijo  = elemento.dataset.sufijo || '';     // "%" o ""
+      const duracion = 1500; // milisegundos que dura la animación
+      const inicio   = performance.now();
+
+      function paso(ahora) {
+        // Cuánto tiempo pasó desde que empezó
+        const transcurrido = ahora - inicio;
+        // Progreso entre 0 y 1
+        const progreso = Math.min(transcurrido / duracion, 1);
+        // "easeOut": empieza rápido y frena al final
+        const easeOut  = 1 - Math.pow(1 - progreso, 3);
+        // El número actual
+        const actual   = Math.floor(easeOut * destino);
+
+        elemento.textContent = actual + sufijo;
+
+        // Si no terminó, sigue animando
+        if (progreso < 1) requestAnimationFrame(paso);
+      }
+
+      requestAnimationFrame(paso);
+    }
+
+    // Usamos IntersectionObserver para activar el contador
+    // solo cuando el elemento aparece en pantalla
+    const contadorObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.target.dataset.target) {
+          animarContador(entry.target);
+          // Lo desconectamos para que solo cuente una vez
+          contadorObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-target]').forEach(el => contadorObserver.observe(el));
+
+
+    // =======================================================
+    // EFECTO 6: BRILLO QUE SIGUE EL MOUSE EN LAS TARJETAS
+    // =======================================================
+
+    document.querySelectorAll('.area-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const glow   = card.querySelector('.card-glow');
+        const rect   = card.getBoundingClientRect();
+        // Posición relativa del mouse dentro de la tarjeta
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        glow.style.left = x + 'px';
+        glow.style.top  = y + 'px';
+      });
+    });
+
+
+    // =======================================================
+    // EFECTO 7: FADE-IN AL HACER SCROLL (igual que antes)
+    // =======================================================
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+
+    // =======================================================
+    // SCROLL SUAVE AL HACER CLIC EN EL MENÚ
+    // =======================================================
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const destino = document.querySelector(this.getAttribute('href'));
+        if (destino) destino.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+
+    // =======================================================
+    // FORMULARIO
+    // =======================================================
+
+    function enviarFormulario(event) {
+      event.preventDefault();
+      const exito = document.getElementById('mensaje-exito');
+      exito.style.display = 'block';
+      event.target.reset();
+      setTimeout(() => { exito.style.display = 'none'; }, 5000);
+    }
+  </script>
+
+</body>
+</html>
